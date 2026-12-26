@@ -1,0 +1,112 @@
+
+@import "tailwindcss";
+
+/* Enable Tailwind dark: utilities using the .dark class */
+@custom-variant dark (&:where(.dark, .dark *));
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light;
+
+  --page-bg: #f8f8f8;
+  --surface: #ffffff;
+  --surface-secondary: #f9fafb;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+  --border-color: #e5e7eb;
+}
+
+html.dark {
+  color-scheme: dark;
+
+  --page-bg: #030712;
+  --surface: #111827;
+  --surface-secondary: #1f2937;
+  --text-primary: #f9fafb;
+  --text-secondary: #d1d5db;
+  --text-muted: #9ca3af;
+  --border-color: #374151;
+}
+
+html {
+  background: var(--page-bg);
+  transition: background-color 300ms ease;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--page-bg);
+  color: var(--text-primary);
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+#root,
+.app-shell {
+  min-height: 100vh;
+  background: var(--page-bg);
+  color: var(--text-primary);
+}
+
+/* Dark theme: common light backgrounds */
+html.dark .bg-white {
+  background-color: var(--surface) !important;
+}
+
+html.dark .bg-gray-50 {
+  background-color: var(--page-bg) !important;
+}
+
+html.dark .bg-gray-100 {
+  background-color: var(--surface-secondary) !important;
+}
+
+/* Dark theme: text colors */
+html.dark .text-gray-950,
+html.dark .text-gray-900,
+html.dark .text-gray-800 {
+  color: var(--text-primary) !important;
+}
+
+html.dark .text-gray-700,
+html.dark .text-gray-600 {
+  color: var(--text-secondary) !important;
+}
+
+html.dark .text-gray-500,
+html.dark .text-gray-400 {
+  color: var(--text-muted) !important;
+}
+
+/* Dark theme: borders */
+html.dark .border,
+html.dark .border-gray-100,
+html.dark .border-gray-200,
+html.dark .border-gray-300 {
+  border-color: var(--border-color) !important;
+}
+
+/* Dark theme: form fields */
+html.dark input,
+html.dark textarea,
+html.dark select {
+  background-color: var(--surface-secondary);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: var(--text-muted);
+}
+
+/* Smooth transitions */
+body,
+body * {
+  transition-property: background-color, border-color, color;
+  transition-duration: 200ms;
+}
