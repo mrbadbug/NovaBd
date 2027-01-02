@@ -1,4 +1,3 @@
-
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 
 function AdminLayout({ user, onLogout }) {
