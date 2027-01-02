@@ -8,9 +8,7 @@ import fs from "fs"
 
 const router = express.Router()
 
-// ==========================================
-// IMAGE UPLOAD CONFIGURATION
-// ==========================================
+// IMAGE UPLOAD 
 
 const productUploadDir = path.resolve(
   process.cwd(),
@@ -65,9 +63,7 @@ const productUpload = multer({
   },
 })
 
-// ==========================================
-// VALIDATION HELPERS
-// ==========================================
+// VALIDATION 
 
 function validateColors(colors) {
   return (
@@ -121,9 +117,7 @@ function uniqueValues(values) {
   return [...new Set(values.map(value => value.trim()))]
 }
 
-// ==========================================
-// UPLOAD MULTIPLE PRODUCT IMAGES
-// ==========================================
+// UPLOAD PRODUCT IMAGES
 
 router.post(
   "/upload-images",
@@ -167,9 +161,7 @@ router.post(
   }
 )
 
-// ==========================================
 // CREATE PRODUCT
-// ==========================================
 
 router.post("/", protect, adminOnly, async (req, res) => {
   try {
@@ -258,9 +250,7 @@ router.post("/", protect, adminOnly, async (req, res) => {
   }
 })
 
-// ==========================================
 // GET ALL PRODUCTS
-// ==========================================
 
 router.get("/", async (req, res) => {
   try {
@@ -283,9 +273,7 @@ router.get("/", async (req, res) => {
   }
 })
 
-// ==========================================
 // GET ONE PRODUCT
-// ==========================================
 
 router.get("/:id", async (req, res) => {
   try {
@@ -320,9 +308,7 @@ router.get("/:id", async (req, res) => {
   }
 })
 
-// ==========================================
 // UPDATE PRODUCT
-// ==========================================
 
 router.patch("/:id", protect, adminOnly, async (req, res) => {
   try {
@@ -465,9 +451,7 @@ router.patch("/:id", protect, adminOnly, async (req, res) => {
   }
 })
 
-// ==========================================
 // DELETE PRODUCT
-// ==========================================
 
 router.delete("/:id", protect, adminOnly, async (req, res) => {
   try {
