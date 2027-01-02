@@ -1,4 +1,3 @@
-
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { updateProfile, uploadProfilePhoto, changePassword } from '../services/profileService'
